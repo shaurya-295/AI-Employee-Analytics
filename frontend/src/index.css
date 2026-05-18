@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-surface-bg text-surface-text font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { @apply bg-gray-100; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-300 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-gray-400; }
+}
+
+@layer components {
+  /* ======================== CARDS ======================== */
+  .glass-card {
+    @apply bg-white rounded-2xl border border-surface-border transition-all duration-300;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  }
+  .glass-card:hover {
+    @apply border-brand-300;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+    transform: translateY(-2px);
+  }
+
+  .glass-card-static {
+    @apply bg-white rounded-2xl border border-surface-border;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  }
+
+  /* ======================== BUTTONS ======================== */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white transition-all duration-200;
+    background: theme('colors.brand.500');
+  }
+  .btn-primary:hover {
+    background: theme('colors.brand.600');
+    box-shadow: 0 4px 14px theme('colors.brand.500' / 30%);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200;
+    background: theme('colors.gray.100');
+    border: 1px solid theme('colors.gray.200');
+    color: theme('colors.surface.text');
+  }
+  .btn-secondary:hover {
+    background: theme('colors.gray.200');
+    transform: translateY(-1px);
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition-all duration-200;
+    background: theme('colors.red.50');
+    border: 1px solid theme('colors.red.200');
+    color: theme('colors.red.600');
+  }
+  .btn-danger:hover {
+    background: theme('colors.red.100');
+    border-color: theme('colors.red.300');
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-sm transition-all duration-200;
+    color: theme('colors.surface.muted');
+  }
+  .btn-ghost:hover {
+    background: theme('colors.brand.50');
+    color: theme('colors.brand.600');
+  }
+
+  /* ======================== FORM ELEMENTS ======================== */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl text-sm text-surface-text outline-none transition-all duration-200;
+    background: theme('colors.gray.50');
+    border: 1px solid theme('colors.gray.200');
+  }
+  .input-field::placeholder { color: theme('colors.gray.400'); }
+  .input-field:focus {
+    background: theme('colors.white');
+    border-color: theme('colors.brand.400');
+    box-shadow: 0 0 0 3px theme('colors.brand.500' / 15%);
+  }
+  
+  .input-label {
+    @apply block text-xs font-semibold text-surface-muted uppercase tracking-wider mb-2;
+  }
+
+  /* ======================== BADGES ======================== */
+  .badge { @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold; }
+
+  .badge-excellent {
+    @apply bg-emerald-100 text-emerald-700 border border-emerald-200;
+  }
+  .badge-good {
+    @apply bg-blue-100 text-blue-700 border border-blue-200;
+  }
+  .badge-average {
+    @apply bg-orange-100 text-orange-700 border border-orange-200;
+  }
+  .badge-needs {
+    @apply bg-red-100 text-red-700 border border-red-200;
+  }
+
+  .skill-chip {
+    @apply inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium;
+    background: theme('colors.brand.50');
+    border: 1px solid theme('colors.brand.100');
+    color: theme('colors.brand.700');
+  }
+
+  /* ======================== STAT CARD ======================== */
+  .stat-card { @apply glass-card p-6; }
+
+  /* ======================== NAV ======================== */
+  .nav-link {
+    @apply px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200;
+    color: theme('colors.surface.muted');
+  }
+  .nav-link:hover {
+    background: theme('colors.gray.100');
+    color: theme('colors.surface.text');
+  }
+  .nav-link.active {
+    background: theme('colors.brand.50');
+    color: theme('colors.brand.600');
+    font-weight: 600;
+  }
+
+  /* ======================== PROGRESS BAR ======================== */
+  .progress-bar {
+    @apply w-full rounded-full overflow-hidden bg-gray-100;
+    height: 8px;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-1000;
+    background: theme('colors.brand.500');
+  }
+
+  /* ======================== ANIMATIONS ======================== */
+  .animate-enter { animation: slideUp 0.4s ease-out; }
+
+  .loading-skeleton {
+    @apply rounded-xl bg-gray-200;
+    animation: pulse 1.5s infinite;
+  }
+
+  /* ======================== MODAL ======================== */
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s ease;
+  }
+  .modal-content {
+    @apply bg-white rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl;
+    animation: scaleIn 0.2s ease;
+  }
+
+  /* ======================== TABLE ======================== */
+  .data-table { @apply w-full text-sm; }
+  .data-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-surface-muted bg-gray-50 border-y border-surface-border;
+  }
+  .data-table td {
+    @apply px-4 py-4 border-b border-surface-border text-surface-text;
+  }
+  .data-table tr:hover td { @apply bg-gray-50; }
+
+  /* ======================== CHART CONTAINER ======================== */
+  .chart-container { @apply glass-card-static p-6; }
+
+  /* ======================== DIVIDER ======================== */
+  .divider { @apply my-6 bg-surface-border; height: 1px; }
+
+  /* ======================== AI CARD ======================== */
+  .ai-card {
+    @apply bg-white rounded-2xl p-6 border border-surface-border transition-all duration-300;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .ai-card:hover {
+    @apply border-brand-300;
+    box-shadow: 0 10px 15px -3px rgba(20, 184, 166, 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* ======================== GLOW EFFECTS ======================== */
+  .glow-text { text-shadow: none; }
+  .glow-icon { filter: none; }
+
+  /* ======================== SCROLL ======================== */
+  .scroll-container {
+    @apply overflow-y-auto;
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.gray.300') transparent;
+  }
+}
